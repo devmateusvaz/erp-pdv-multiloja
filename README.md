@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="ERP + PDV Multiloja" width="100%">
+  <img src="assets/banner.png" alt="ERP + PDV Multiloja" width="100%">
 </p>
 
 <p align="center">
@@ -14,12 +14,20 @@ Sistema de gestão comercial para varejo, com ponto de venda, cadastros, estoque
 
 > [!NOTE]
 > Projeto desenvolvido em ambiente profissional. O código-fonte é privado; este repositório apresenta o sistema e as decisões técnicas.
-> As telas abaixo são ilustrações com dados fictícios.
+> As imagens abaixo são capturas do sistema em uma loja de demonstração, com dados de exemplo.
 
 ## Telas
 
+**Aplicativo**
+
 <p align="center">
-  <img src="assets/telas.svg" alt="Telas do aplicativo: venda, relatório gerencial e cadastro de cliente" width="100%">
+  <img src="assets/telas-app.png" alt="Telas do aplicativo: venda, pagamento, relatório gerencial e cadastro de cliente" width="100%">
+</p>
+
+**Web**
+
+<p align="center">
+  <img src="assets/telas-web.png" alt="Relatório gerencial na web e filtro de período com calendário" width="100%">
 </p>
 
 ## Funcionalidades
