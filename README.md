@@ -8,29 +8,14 @@
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-0b2421?style=for-the-badge&logo=typescript&logoColor=3178C6">
   <img alt=".NET 9" src="https://img.shields.io/badge/.NET_9-0b2421?style=for-the-badge&logo=dotnet&logoColor=A179DC">
   <img alt="MySQL" src="https://img.shields.io/badge/MySQL-0b2421?style=for-the-badge&logo=mysql&logoColor=4479A1">
-  <img alt="JWT" src="https://img.shields.io/badge/JWT-0b2421?style=for-the-badge&logo=jsonwebtokens&logoColor=white">
 </p>
 
-<p align="center">
-  <img alt="Plataformas" src="https://img.shields.io/badge/plataformas-Android_·_iOS_·_Web-5fe3c4?style=flat-square&labelColor=0b2421">
-  <img alt="Arquitetura" src="https://img.shields.io/badge/arquitetura-multi--tenant-5fe3c4?style=flat-square&labelColor=0b2421">
-  <img alt="Fiscal" src="https://img.shields.io/badge/fiscal-NF--e_·_NFC--e-5fe3c4?style=flat-square&labelColor=0b2421">
-</p>
-
-<h3 align="center">Sistema de gestão comercial para varejo: ponto de venda, cadastros, estoque e relatórios.</h3>
-
-<p align="center">
-  Um aplicativo em React Native que roda no Android, no iOS e no navegador, ligado a uma API .NET 9<br>
-  que atende várias lojas, cada uma com o próprio banco, integrada ao sistema desktop que elas já usam.
-</p>
+Sistema de gestão para lojas de varejo, com ponto de venda, cadastros, estoque e relatórios. O app é feito em React Native e roda no Android, no iOS e no navegador. Ele conversa com uma API em .NET 9 que atende várias lojas, cada uma com o seu banco MySQL, usando as mesmas tabelas do sistema desktop que as lojas já tinham.
 
 > [!NOTE]
-> Projeto desenvolvido em ambiente profissional. O código-fonte é privado; este repositório apresenta o sistema e as decisões técnicas.
-> As imagens são capturas do sistema em uma loja de demonstração, com dados de exemplo.
+> O código é privado, por isso aqui ficam só as telas e um resumo do projeto. As imagens são de uma loja de teste, com dados de exemplo.
 
-<br>
-
-## `$ ./telas --app`
+## Telas
 
 <p align="center">
   <img src="assets/telas-app.png" alt="Venda, preço com limite do funcionário, pagamento e controle de estoque" width="100%">
@@ -40,107 +25,88 @@
   <img src="assets/telas-gestao.png" alt="Gestão, cadastro de produto, fechamento de caixa e configurações" width="100%">
 </p>
 
-## `$ ./telas --web`
+No navegador:
 
 <p align="center">
   <img src="assets/telas-web.png" alt="Relatório gerencial e controle de estoque no navegador" width="100%">
 </p>
 
-<br>
-
-## `$ ls ./funcionalidades`
+## Funcionalidades
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-#### `pdv/`
-```diff
-+ Busca por nome, código ou câmera
-+ Várias formas de pagamento na venda
-+ Desconto, taxa e data de entrega
-+ Atacado e promoções por período
-+ Preço com limite por funcionário
-+ Orçamento e PDF do pedido
-+ NF-e e NFC-e a partir da venda
-```
+**Venda**
+
+- Busca por nome, código ou câmera
+- Mais de uma forma de pagamento na mesma venda
+- Desconto, taxa e data de entrega
+- Preço de atacado e promoções
+- Limite de preço e desconto por funcionário
+- Orçamento e PDF do pedido
+- NF-e e NFC-e a partir da venda
 
 </td>
 <td width="50%" valign="top">
 
-#### `cadastros/`
-```diff
-+ Clientes com CEP e histórico
-+ Produtos com NCM e consulta de GTIN
-+ Fornecedores e composição
-+ Funcionários com permissões do desktop
-+ Link de convite para o primeiro acesso
-+ Desativar em vez de apagar
-```
+**Cadastros**
+
+- Clientes com busca de CEP e histórico
+- Produtos com NCM e consulta de GTIN
+- Fornecedores
+- Funcionários com as permissões do desktop
+- Link de convite para o primeiro acesso
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-#### `gestao/`
-```diff
-+ Faturamento, lucro e ticket médio
-+ Estoque com alertas, histórico e ajuste
-+ Fechamento de caixa e conferência
-+ Auditoria de quem fez o quê
-+ Formas de pagamento e dados fiscais
-```
+**Gestão**
+
+- Faturamento, lucro e ticket médio
+- Estoque com alertas, histórico e ajuste
+- Fechamento e conferência de caixa
+- Registro de quem fez cada alteração
+- Formas de pagamento e dados fiscais
 
 </td>
 <td width="50%" valign="top">
 
-#### `seguranca/`
-```diff
-+ Código da loja + usuário + senha (JWT)
-+ Perfis: dono, responsável, funcionário
-+ Sessão de 1 hora e limite de tentativas
-+ Senha no armazenamento seguro do Android
-+ Bloqueio de loja ou funcionário na hora
-```
+**Acesso**
+
+- Login com código da loja, usuário e senha (JWT)
+- Perfis de dono, responsável e funcionário
+- Sessão de 1 hora e limite de tentativas
+- Loja ou funcionário pode ser bloqueado na hora
 
 </td>
 </tr>
 </table>
 
-<br>
+## Como funciona
 
 <p align="center">
-  <img src="assets/como-funciona.png" alt="Arquitetura: aplicativo React Native, API .NET 9 e um banco MySQL por loja" width="100%">
+  <img src="assets/como-funciona.png" alt="Aplicativo React Native, API .NET 9 e um banco MySQL por loja" width="100%">
 </p>
 
-<br>
+| Parte | Tecnologias |
+|---|---|
+| App | React Native, Expo, React Native Web, TypeScript, React Navigation |
+| API | ASP.NET Core 9, Dapper, MySqlConnector, JWT |
+| Banco | MySQL 8, um banco por loja |
+| PDF | expo-print no celular, jsPDF no navegador |
+| Integrações | ACBr (NF-e, NFC-e e GTIN), BrasilAPI (NCM), CEP, OpenStreetMap |
 
-## `$ cat stack.json`
+## Algumas decisões
 
-```json
-{
-  "app":          ["React Native", "Expo", "React Native Web", "TypeScript", "React Navigation"],
-  "api":          ["ASP.NET Core 9", "Dapper", "MySqlConnector", "JWT", "Rate limiting"],
-  "banco":        ["MySQL 8", "um banco por loja", "banco central de lojas"],
-  "documentos":   ["expo-print (celular)", "jsPDF (navegador)"],
-  "integracoes":  ["ACBr: NF-e, NFC-e e GTIN", "BrasilAPI: NCM", "CEP", "OpenStreetMap + OSRM"]
-}
-```
-
-## `$ git log --decisoes`
-
-```yaml
-integracao:  grava nas mesmas tabelas e no mesmo formato do sistema desktop, sem criar tabelas novas
-regras:      preço, desconto, estoque e permissões conferidos na API, não só na tela
-multi-loja:  a API identifica a loja pelo token e abre a conexão certa a cada requisição
-auditoria:   um middleware registra as operações, sem repetir lógica nos endpoints
-pesquisa:    debounce nas buscas e venda protegida contra clique repetido
-externos:    tempo limite, mensagem clara e serviço alternativo quando disponível
-```
-
-<br>
+- A API grava nas mesmas tabelas do sistema desktop, sem criar tabelas novas, para os dois funcionarem juntos.
+- Preço, desconto, estoque e permissões são conferidos na API, não só na tela do app.
+- A loja vem no token, e a API abre a conexão com o banco dela em cada requisição.
+- As alterações ficam registradas por um middleware, sem repetir código em cada endpoint.
+- Os serviços externos têm tempo limite e, quando possível, uma alternativa se um deles cair.
 
 <p align="center">
-  <sub>Desenvolvido por <a href="https://github.com/devmateusvaz">Mateus Vaz</a></sub>
+  <sub>Feito por <a href="https://github.com/devmateusvaz">Mateus Vaz</a></sub>
 </p>
