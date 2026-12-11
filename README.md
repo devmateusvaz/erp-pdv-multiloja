@@ -21,13 +21,17 @@ Sistema de gestão comercial para varejo, com ponto de venda, cadastros, estoque
 **Aplicativo**
 
 <p align="center">
-  <img src="assets/telas-app.png" alt="Telas do aplicativo: venda, pagamento, relatório gerencial e cadastro de cliente" width="100%">
+  <img src="assets/telas-app.png" alt="Telas do aplicativo: venda, alteração de preço com limite do funcionário, pagamento e controle de estoque" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/telas-gestao.png" alt="Telas de gestão: menu, cadastro de produto, fechamentos de caixa e formas de pagamento" width="100%">
 </p>
 
 **Web**
 
 <p align="center">
-  <img src="assets/telas-web.png" alt="Relatório gerencial na web e filtro de período com calendário" width="100%">
+  <img src="assets/telas-web.png" alt="Relatório gerencial e controle de estoque na web" width="100%">
 </p>
 
 ## Funcionalidades
