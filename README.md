@@ -36,21 +36,29 @@ Sistema de gestão comercial para varejo, com ponto de venda, cadastros, estoque
 - Busca de cliente por nome ou código e de produto por nome, código ou código de barras, com leitura pela câmera.
 - Várias formas de pagamento na mesma venda, com acréscimo por forma, desconto, taxa e data de entrega.
 - Orçamentos salvos para consulta posterior.
-- Tabelas de preço por loja.
+- Tabelas de preço por loja, preço por faixa de quantidade (atacado) e promoções por período.
+- Alteração de preço do item conforme a permissão e o desconto máximo de cada funcionário: o preço só pode baixar, nunca passa do valor do produto nem fica abaixo do custo, e a API confere de novo ao gravar a venda.
+- Emissão de NF-e e NFC-e a partir da venda, com liberação de produção por loja.
 
 **Cadastros**
 - Clientes com dados fiscais, endereço preenchido pelo CEP, limite de crédito, histórico de pedidos e pagamentos e distância da loja até o cliente.
 - Produtos com preço, custo, unidade, estoque e dados fiscais, pesquisa de NCM e consulta oficial de GTIN na SEFAZ.
+- Fornecedores e composição do produto.
+- Funcionários com as mesmas permissões do sistema desktop e link de convite para o primeiro acesso.
+- Campos de documento, telefone e valores com o formato de fundo, que some ao digitar.
 - Registros desativados em vez de apagados, preservando o histórico.
 
 **Gestão**
 - Relatório gerencial com faturamento, vendas por dia, produtos mais vendidos e vendas por vendedor, filtro de período e exportação em PDF.
-- Controle de estoque com alerta de estoque baixo.
+- Controle de estoque com alerta de estoque baixo, histórico de entradas e saídas e ajuste com motivo.
+- Consulta dos fechamentos de caixa: total por forma de pagamento, suprimentos, sangrias e conferência.
 - Auditoria de ações e acessos por filial.
 - Tema, logotipo e parâmetros do PDV configuráveis por loja.
+- Formas de pagamento (cadastro, acréscimo, prazo e taxa real) e configurações fiscais (certificado, NFC-e e SAT) editáveis pelo aplicativo.
 
 **Acesso**
-- Login com código da loja, usuário e senha, autenticado por JWT.
+- Login com código da loja, usuário e senha, autenticado por JWT, com sessão de 1 hora e limite de tentativas.
+- Opção de lembrar a senha no armazenamento seguro do Android e criptografada no navegador.
 - Perfis de dono da rede, dono da filial e funcionário, com permissões diferentes.
 - Painel central para cadastro de lojas e gestão de funcionários das filiais.
 
@@ -91,6 +99,8 @@ flowchart LR
 - Pesquisas de cliente e produto com debounce, evitando uma requisição por tecla digitada.
 - Finalização de venda protegida contra cliques repetidos.
 - Validação do dígito verificador do GTIN antes da consulta à SEFAZ.
+- Integração com o banco de um sistema desktop já em uso, gravando no mesmo formato e sem criar tabelas novas.
+- Regras de preço, desconto e permissões validadas no servidor, não só na tela.
 - Integrações externas com tempo limite, mensagens de erro claras e serviço alternativo quando disponível.
 - Credenciais e strings de conexão fora do código, lidas de variáveis de ambiente.
 
