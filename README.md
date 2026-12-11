@@ -10,12 +10,16 @@
   <img alt="MySQL" src="https://img.shields.io/badge/MySQL-0b2421?style=for-the-badge&logo=mysql&logoColor=4479A1">
 </p>
 
-Sistema de gestão para lojas de varejo, com ponto de venda, cadastros, estoque e relatórios. O app é feito em React Native e roda no Android, no iOS e no navegador. Ele conversa com uma API em .NET 9 que atende várias lojas, cada uma com o seu banco MySQL, usando as mesmas tabelas do sistema desktop que as lojas já tinham.
+<p align="center">
+  Sistema de gestão para lojas de varejo, com ponto de venda, cadastros, estoque e relatórios.<br>
+  O app roda no Android, no iOS e no navegador e conversa com uma API em .NET 9 que atende várias lojas,<br>
+  cada uma com o seu banco MySQL, usando as mesmas tabelas do sistema desktop que elas já tinham.
+</p>
 
 > [!NOTE]
 > O código é privado, por isso aqui ficam só as telas e um resumo do projeto. As imagens são de uma loja de teste, com dados de exemplo.
 
-## Telas
+<h2 align="center">Telas</h2>
 
 <p align="center">
   <img src="assets/telas-app.png" alt="Venda, preço com limite do funcionário, pagamento e controle de estoque" width="100%">
@@ -25,19 +29,17 @@ Sistema de gestão para lojas de varejo, com ponto de venda, cadastros, estoque 
   <img src="assets/telas-gestao.png" alt="Gestão, cadastro de produto, fechamento de caixa e configurações" width="100%">
 </p>
 
-No navegador:
-
 <p align="center">
   <img src="assets/telas-web.png" alt="Relatório gerencial e controle de estoque no navegador" width="100%">
 </p>
 
-## Funcionalidades
+<h2 align="center">Funcionalidades</h2>
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**Venda**
+### Venda
 
 - Busca por nome, código ou câmera
 - Mais de uma forma de pagamento na mesma venda
@@ -50,7 +52,7 @@ No navegador:
 </td>
 <td width="50%" valign="top">
 
-**Cadastros**
+### Cadastros
 
 - Clientes com busca de CEP e histórico
 - Produtos com NCM e consulta de GTIN
@@ -63,7 +65,7 @@ No navegador:
 <tr>
 <td width="50%" valign="top">
 
-**Gestão**
+### Gestão
 
 - Faturamento, lucro e ticket médio
 - Estoque com alertas, histórico e ajuste
@@ -74,7 +76,7 @@ No navegador:
 </td>
 <td width="50%" valign="top">
 
-**Acesso**
+### Acesso
 
 - Login com código da loja, usuário e senha (JWT)
 - Perfis de dono, responsável e funcionário
@@ -85,27 +87,33 @@ No navegador:
 </tr>
 </table>
 
-## Como funciona
+<h2 align="center">Como funciona</h2>
 
 <p align="center">
   <img src="assets/como-funciona.png" alt="Aplicativo React Native, API .NET 9 e um banco MySQL por loja" width="100%">
 </p>
 
-| Parte | Tecnologias |
-|---|---|
-| App | React Native, Expo, React Native Web, TypeScript, React Navigation |
-| API | ASP.NET Core 9, Dapper, MySqlConnector, JWT |
-| Banco | MySQL 8, um banco por loja |
-| PDF | expo-print no celular, jsPDF no navegador |
-| Integrações | ACBr (NF-e, NFC-e e GTIN), BrasilAPI (NCM), CEP, OpenStreetMap |
+<div align="center">
 
-## Algumas decisões
+| Parte | Tecnologias |
+|:--|:--|
+| **App** | React Native, Expo, React Native Web, TypeScript, React Navigation |
+| **API** | ASP.NET Core 9, Dapper, MySqlConnector, JWT |
+| **Banco** | MySQL 8, um banco por loja |
+| **PDF** | expo-print no celular, jsPDF no navegador |
+| **Integrações** | ACBr (NF-e, NFC-e e GTIN), BrasilAPI (NCM), CEP, OpenStreetMap |
+
+</div>
+
+<h2 align="center">Algumas decisões</h2>
 
 - A API grava nas mesmas tabelas do sistema desktop, sem criar tabelas novas, para os dois funcionarem juntos.
 - Preço, desconto, estoque e permissões são conferidos na API, não só na tela do app.
 - A loja vem no token, e a API abre a conexão com o banco dela em cada requisição.
 - As alterações ficam registradas por um middleware, sem repetir código em cada endpoint.
 - Os serviços externos têm tempo limite e, quando possível, uma alternativa se um deles cair.
+
+<br>
 
 <p align="center">
   <sub>Feito por <a href="https://github.com/devmateusvaz">Mateus Vaz</a></sub>
